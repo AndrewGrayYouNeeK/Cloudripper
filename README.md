@@ -2,7 +2,7 @@
   <img src="docs/logo.png" alt="YouNeeK CloudRipper: the N is a purple lightning bolt ripping through storm clouds" width="480">
 </p>
 
-<h1 align="center">YouNeeK CloudRipper</h1>
+<h1 align="center">YouNeeK™ CloudRipper™</h1>
 
 <p align="center"><strong>One open-source CLI for cloud waste, real spend, and safe chaos tests, across AWS, GCP, Azure, and Cloudflare.</strong></p>
 
