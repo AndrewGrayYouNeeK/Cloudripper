@@ -1,0 +1,21 @@
+This archive is the CloudRipper command-line tool, not the desktop app.
+
+The program is the file named cloudripper (cloudripper.exe on Windows).
+README.md is documentation only.
+
+In a terminal, from this folder:
+
+  ./cloudripper demo          # macOS and Linux
+  .\cloudripper.exe demo     # Windows
+
+Then move the program onto your PATH so you can type `cloudripper` in any
+terminal, including YouNeeK Death Terminal. The command is not found until
+you do that. On macOS, if Gatekeeper blocks the unsigned binary, use
+System Settings > Privacy & Security > Open Anyway, or run:
+
+  xattr -d com.apple.quarantine ./cloudripper
+
+For the windowed desktop app (macOS .dmg, Windows installer, or Linux
+package), download it from:
+
+  https://cloudripper.youneek.dev/#desktop-app

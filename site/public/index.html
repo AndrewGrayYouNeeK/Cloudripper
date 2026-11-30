@@ -184,10 +184,11 @@ body.is-phone .phone-note{display:block}
     <code id="cmd"><b>$</b> go install github.com/AndrewGrayYouNeeK/Cloudripper/cmd/cloudripper@latest</code>
     <button type="button" id="copy" aria-label="Copy install command">Copy</button>
   </div>
-  <p class="lead" style="font-size:.95rem;margin:10px 0 0">No Go installed? <a href="#download">Download a prebuilt binary</a> for Linux, macOS, or Windows.</p>
+  <p class="lead" style="font-size:.95rem;margin:10px 0 0">No Go installed? <a href="#desktop-app">Download the desktop app</a> or a <a href="#cli-tool">prebuilt CLI</a> for Linux, macOS, or Windows.</p>
   <div class="cta">
-    <a class="btn primary" href="#download">Download the CLI</a>
-    <a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper">View on GitHub</a>
+    <a class="btn primary" href="#desktop-app">Download the desktop app</a>
+    <a class="btn primary" href="#cli-tool">Download the CLI</a>
+    <a class="btn" href="https://github.com/AndrewGrayYouNeeK/Cloudripper">View on GitHub</a>
     <a class="btn" href="#pricing">See pricing</a>
   </div>
 </div>
@@ -195,214 +196,14 @@ body.is-phone .phone-note{display:block}
 
 <section id="download"><div class="wrap">
   <h2>Download</h2>
-  <p class="sub">Prebuilt v0.3.0 CLI binaries and a desktop app for Windows, macOS, and Linux. No Go required. The files are the <a href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/tag/v0.3.0">v0.3.0 release</a>. The CLI binaries are not code-signed. If you have Go 1.26.10 or newer, the <code>go install</code> command at the top of the page works too.</p>
+  <p class="sub">v0.3.0 has two downloads for Windows, macOS, and Linux: a windowed <a href="#desktop-app">desktop app</a>, and a <a href="#cli-tool">command-line tool</a>. No Go required. The files are the <a href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/tag/v0.3.0">v0.3.0 release</a>. The CLI binaries are not code-signed. If you have Go 1.26.10 or newer, the <code>go install</code> command at the top of the page works too.</p>
   <div class="phone-note" id="phone-note">
-    <p><strong>CloudRipper is a command-line tool for computers.</strong> Copy this page or share it, then open it on a computer to download and run the CLI.</p>
+    <p><strong>CloudRipper is a desktop app and a command-line tool for computers.</strong> Copy this page or share it, then open it on a computer to download the app or the CLI.</p>
     <div class="row">
       <button type="button" class="primary" id="copy-link">Copy link</button>
       <button type="button" id="share-link" hidden>Share</button>
     </div>
   </div>
-  <div class="os-tabs" role="tablist" aria-label="Operating system">
-    <button type="button" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="false" tabindex="-1">Windows</button>
-    <button type="button" role="tab" id="tab-macos" aria-controls="panel-macos" aria-selected="false" tabindex="-1">macOS</button>
-    <button type="button" role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="true" tabindex="0">Linux</button>
-  </div>
-  <div role="tabpanel" class="os-panel" id="panel-windows" aria-labelledby="tab-windows" hidden>
-      <p class="panel-lead">Windows v0.3.0 zip archives. SHA-256 checksums for the v0.3.0 CLI archives are in <a href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/checksums.txt">checksums.txt</a>.</p>
-      <div class="arch-picker" role="radiogroup" aria-label="Windows CPU">
-        <label><input type="radio" name="windows-arch" value="amd64"> amd64</label><label><input type="radio" name="windows-arch" value="arm64"> arm64</label>
-        <p class="arch-help">Most Windows PCs are amd64. Windows on ARM is arm64.</p>
-      </div>
-      <div class="arch-block" data-arch="amd64">
-        <h3 class="arch-title">Windows amd64</h3>
-        <ol class="walk">
-          <li>
-            <h4>Download</h4>
-            <p><a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_windows_amd64.zip">Download cloudripper_0.3.0_windows_amd64.zip</a></p>
-            <p>In PowerShell, <code>curl.exe</code> is the curl binary:</p>
-            <div class="cmdrow"><code>curl.exe -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_windows_amd64.zip</code><button type="button" class="copy-cmd" aria-label="Copy Windows amd64 download command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Extract</h4>
-            <p>Unzip the archive in PowerShell. It contains <code>cloudripper.exe</code>, <code>LICENSE</code>, <code>README.md</code>, and <code>CHANGELOG.md</code>.</p>
-            <div class="cmdrow"><code>Expand-Archive -Path .\cloudripper_0.3.0_windows_amd64.zip -DestinationPath .</code><button type="button" class="copy-cmd" aria-label="Copy Windows amd64 extract command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Allow the unsigned binary</h4>
-            <p>The release binaries are not code-signed. When SmartScreen appears, choose More info, then Run anyway.</p>
-          </li>
-          <li>
-            <h4>Put it on your PATH</h4>
-            <p>Move <code>cloudripper.exe</code> into a folder that is already on your PATH. Windows runs that file when you type <code>cloudripper</code>.</p>
-          </li>
-          <li>
-            <h4>Run the demo</h4>
-            <p><code>cloudripper demo</code> prints rip, cost, and optimize-style output for a fictional sample embedded in the binary. It does not read credentials and does not make network calls.</p>
-            <div class="cmdrow"><code>cloudripper demo</code><button type="button" class="copy-cmd" aria-label="Copy Windows amd64 demo command">Copy</button></div>
-          </li>
-        </ol>
-      </div>
-<div class="arch-block" data-arch="arm64">
-        <h3 class="arch-title">Windows arm64</h3>
-        <ol class="walk">
-          <li>
-            <h4>Download</h4>
-            <p><a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_windows_arm64.zip">Download cloudripper_0.3.0_windows_arm64.zip</a></p>
-            <p>In PowerShell, <code>curl.exe</code> is the curl binary:</p>
-            <div class="cmdrow"><code>curl.exe -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_windows_arm64.zip</code><button type="button" class="copy-cmd" aria-label="Copy Windows arm64 download command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Extract</h4>
-            <p>Unzip the archive in PowerShell. It contains <code>cloudripper.exe</code>, <code>LICENSE</code>, <code>README.md</code>, and <code>CHANGELOG.md</code>.</p>
-            <div class="cmdrow"><code>Expand-Archive -Path .\cloudripper_0.3.0_windows_arm64.zip -DestinationPath .</code><button type="button" class="copy-cmd" aria-label="Copy Windows arm64 extract command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Allow the unsigned binary</h4>
-            <p>The release binaries are not code-signed. When SmartScreen appears, choose More info, then Run anyway.</p>
-          </li>
-          <li>
-            <h4>Put it on your PATH</h4>
-            <p>Move <code>cloudripper.exe</code> into a folder that is already on your PATH. Windows runs that file when you type <code>cloudripper</code>.</p>
-          </li>
-          <li>
-            <h4>Run the demo</h4>
-            <p><code>cloudripper demo</code> prints rip, cost, and optimize-style output for a fictional sample embedded in the binary. It does not read credentials and does not make network calls.</p>
-            <div class="cmdrow"><code>cloudripper demo</code><button type="button" class="copy-cmd" aria-label="Copy Windows arm64 demo command">Copy</button></div>
-          </li>
-        </ol>
-      </div>
-    </div>
-  <div role="tabpanel" class="os-panel" id="panel-macos" aria-labelledby="tab-macos" hidden>
-      <p class="panel-lead">macOS v0.3.0 tar.gz archives. SHA-256 checksums for the v0.3.0 CLI archives are in <a href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/checksums.txt">checksums.txt</a>.</p>
-      <div class="arch-picker" role="radiogroup" aria-label="macOS CPU">
-        <label><input type="radio" name="macos-arch" value="arm64"> Apple silicon (arm64)</label><label><input type="radio" name="macos-arch" value="amd64"> Intel (amd64)</label>
-        <p class="arch-help">Apple silicon is arm64. Intel Macs are amd64.</p>
-      </div>
-      <div class="arch-block" data-arch="arm64">
-        <h3 class="arch-title">macOS arm64</h3>
-        <ol class="walk">
-          <li>
-            <h4>Download</h4>
-            <p><a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_darwin_arm64.tar.gz">Download cloudripper_0.3.0_darwin_arm64.tar.gz</a></p>
-            <div class="cmdrow"><code>curl -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_darwin_arm64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy macOS arm64 download command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Extract</h4>
-            <p>Unpack the archive. It contains <code>cloudripper</code>, <code>LICENSE</code>, <code>README.md</code>, and <code>CHANGELOG.md</code>.</p>
-            <div class="cmdrow"><code>tar xzf cloudripper_0.3.0_darwin_arm64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy macOS arm64 extract command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Allow the unsigned binary</h4>
-            <p>The release binaries are not code-signed. If Gatekeeper blocks the file, open System Settings &gt; Privacy &amp; Security &gt; Open Anyway. Or clear the quarantine flag:</p><div class="cmdrow"><code>xattr -d com.apple.quarantine ./cloudripper</code><button type="button" class="copy-cmd" aria-label="Copy macOS arm64 quarantine command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Put it on your PATH</h4>
-            <p>Move <code>cloudripper</code> into <code>/usr/local/bin</code>.</p>
-            <div class="cmdrow"><code>sudo mv cloudripper /usr/local/bin/</code><button type="button" class="copy-cmd" aria-label="Copy macOS arm64 PATH command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Run the demo</h4>
-            <p><code>cloudripper demo</code> prints rip, cost, and optimize-style output for a fictional sample embedded in the binary. It does not read credentials and does not make network calls.</p>
-            <div class="cmdrow"><code>cloudripper demo</code><button type="button" class="copy-cmd" aria-label="Copy macOS arm64 demo command">Copy</button></div>
-          </li>
-        </ol>
-      </div>
-<div class="arch-block" data-arch="amd64">
-        <h3 class="arch-title">macOS amd64</h3>
-        <ol class="walk">
-          <li>
-            <h4>Download</h4>
-            <p><a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_darwin_amd64.tar.gz">Download cloudripper_0.3.0_darwin_amd64.tar.gz</a></p>
-            <div class="cmdrow"><code>curl -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_darwin_amd64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy macOS amd64 download command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Extract</h4>
-            <p>Unpack the archive. It contains <code>cloudripper</code>, <code>LICENSE</code>, <code>README.md</code>, and <code>CHANGELOG.md</code>.</p>
-            <div class="cmdrow"><code>tar xzf cloudripper_0.3.0_darwin_amd64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy macOS amd64 extract command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Allow the unsigned binary</h4>
-            <p>The release binaries are not code-signed. If Gatekeeper blocks the file, open System Settings &gt; Privacy &amp; Security &gt; Open Anyway. Or clear the quarantine flag:</p><div class="cmdrow"><code>xattr -d com.apple.quarantine ./cloudripper</code><button type="button" class="copy-cmd" aria-label="Copy macOS amd64 quarantine command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Put it on your PATH</h4>
-            <p>Move <code>cloudripper</code> into <code>/usr/local/bin</code>.</p>
-            <div class="cmdrow"><code>sudo mv cloudripper /usr/local/bin/</code><button type="button" class="copy-cmd" aria-label="Copy macOS amd64 PATH command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Run the demo</h4>
-            <p><code>cloudripper demo</code> prints rip, cost, and optimize-style output for a fictional sample embedded in the binary. It does not read credentials and does not make network calls.</p>
-            <div class="cmdrow"><code>cloudripper demo</code><button type="button" class="copy-cmd" aria-label="Copy macOS amd64 demo command">Copy</button></div>
-          </li>
-        </ol>
-      </div>
-    </div>
-  <div role="tabpanel" class="os-panel" id="panel-linux" aria-labelledby="tab-linux">
-      <p class="panel-lead">Linux v0.3.0 tar.gz archives. SHA-256 checksums for the v0.3.0 CLI archives are in <a href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/checksums.txt">checksums.txt</a>.</p>
-      <div class="arch-picker" role="radiogroup" aria-label="Linux CPU">
-        <label><input type="radio" name="linux-arch" value="amd64"> amd64</label><label><input type="radio" name="linux-arch" value="arm64"> arm64</label>
-        <p class="arch-help">amd64 is Intel or AMD. arm64 is ARM.</p>
-      </div>
-      <div class="arch-block" data-arch="amd64">
-        <h3 class="arch-title">Linux amd64</h3>
-        <ol class="walk">
-          <li>
-            <h4>Download</h4>
-            <p><a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_linux_amd64.tar.gz">Download cloudripper_0.3.0_linux_amd64.tar.gz</a></p>
-            <div class="cmdrow"><code>curl -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_linux_amd64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy Linux amd64 download command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Extract</h4>
-            <p>Unpack the archive. It contains <code>cloudripper</code>, <code>LICENSE</code>, <code>README.md</code>, and <code>CHANGELOG.md</code>.</p>
-            <div class="cmdrow"><code>tar xzf cloudripper_0.3.0_linux_amd64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy Linux amd64 extract command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Allow the unsigned binary</h4>
-            <p>The release binaries are not code-signed. Mark the file executable:</p><div class="cmdrow"><code>chmod +x ./cloudripper</code><button type="button" class="copy-cmd" aria-label="Copy Linux amd64 executable command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Put it on your PATH</h4>
-            <p>Move <code>cloudripper</code> into <code>/usr/local/bin</code>.</p>
-            <div class="cmdrow"><code>sudo mv cloudripper /usr/local/bin/</code><button type="button" class="copy-cmd" aria-label="Copy Linux amd64 PATH command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Run the demo</h4>
-            <p><code>cloudripper demo</code> prints rip, cost, and optimize-style output for a fictional sample embedded in the binary. It does not read credentials and does not make network calls.</p>
-            <div class="cmdrow"><code>cloudripper demo</code><button type="button" class="copy-cmd" aria-label="Copy Linux amd64 demo command">Copy</button></div>
-          </li>
-        </ol>
-      </div>
-<div class="arch-block" data-arch="arm64">
-        <h3 class="arch-title">Linux arm64</h3>
-        <ol class="walk">
-          <li>
-            <h4>Download</h4>
-            <p><a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_linux_arm64.tar.gz">Download cloudripper_0.3.0_linux_arm64.tar.gz</a></p>
-            <div class="cmdrow"><code>curl -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_linux_arm64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy Linux arm64 download command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Extract</h4>
-            <p>Unpack the archive. It contains <code>cloudripper</code>, <code>LICENSE</code>, <code>README.md</code>, and <code>CHANGELOG.md</code>.</p>
-            <div class="cmdrow"><code>tar xzf cloudripper_0.3.0_linux_arm64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy Linux arm64 extract command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Allow the unsigned binary</h4>
-            <p>The release binaries are not code-signed. Mark the file executable:</p><div class="cmdrow"><code>chmod +x ./cloudripper</code><button type="button" class="copy-cmd" aria-label="Copy Linux arm64 executable command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Put it on your PATH</h4>
-            <p>Move <code>cloudripper</code> into <code>/usr/local/bin</code>.</p>
-            <div class="cmdrow"><code>sudo mv cloudripper /usr/local/bin/</code><button type="button" class="copy-cmd" aria-label="Copy Linux arm64 PATH command">Copy</button></div>
-          </li>
-          <li>
-            <h4>Run the demo</h4>
-            <p><code>cloudripper demo</code> prints rip, cost, and optimize-style output for a fictional sample embedded in the binary. It does not read credentials and does not make network calls.</p>
-            <div class="cmdrow"><code>cloudripper demo</code><button type="button" class="copy-cmd" aria-label="Copy Linux arm64 demo command">Copy</button></div>
-          </li>
-        </ol>
-      </div>
-    </div>
   <div class="desktop-app" id="desktop-app">
     <h3>Desktop app</h3>
     <p class="panel-lead">The v0.3.0 desktop app is read-only. It opens on the embedded fictional sample and can use local cloud credentials without sending them to us. SHA-256 checksums are in <a href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/desktop-checksums.txt">desktop-checksums.txt</a>.</p>
@@ -427,6 +228,208 @@ body.is-phone .phone-note{display:block}
       </div>
     </div>
   </div>
+  <h3 id="cli-tool">Command-line tool</h3>
+  <p class="sub">These archives are the CLI, not the desktop app. After unpacking you will see <code>README.md</code> (documentation only), <code>LICENSE</code>, <code>CHANGELOG.md</code>, and the program <code>cloudripper</code> (<code>cloudripper.exe</code> on Windows). Run that program from a terminal, for example <code>./cloudripper demo</code>. The <code>cloudripper</code> command works in any terminal, including YouNeeK Death Terminal, only after you put the program on your PATH.</p>
+  <div class="os-tabs" role="tablist" aria-label="Operating system">
+    <button type="button" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="false" tabindex="-1">Windows</button>
+    <button type="button" role="tab" id="tab-macos" aria-controls="panel-macos" aria-selected="false" tabindex="-1">macOS</button>
+    <button type="button" role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="true" tabindex="0">Linux</button>
+  </div>
+  <div role="tabpanel" class="os-panel" id="panel-windows" aria-labelledby="tab-windows" hidden>
+      <p class="panel-lead">Windows v0.3.0 zip archives. SHA-256 checksums for the v0.3.0 CLI archives are in <a href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/checksums.txt">checksums.txt</a>.</p>
+      <div class="arch-picker" role="radiogroup" aria-label="Windows CPU">
+        <label><input type="radio" name="windows-arch" value="amd64"> amd64</label><label><input type="radio" name="windows-arch" value="arm64"> arm64</label>
+        <p class="arch-help">Most Windows PCs are amd64. Windows on ARM is arm64.</p>
+      </div>
+      <div class="arch-block" data-arch="amd64">
+        <h3 class="arch-title">Windows amd64</h3>
+        <ol class="walk">
+          <li>
+            <h4>Download</h4>
+            <p><a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_windows_amd64.zip">Download cloudripper_0.3.0_windows_amd64.zip</a></p>
+            <p>In PowerShell, <code>curl.exe</code> is the curl binary:</p>
+            <div class="cmdrow"><code>curl.exe -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_windows_amd64.zip</code><button type="button" class="copy-cmd" aria-label="Copy Windows amd64 download command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Extract</h4>
+            <p>Unzip the archive in PowerShell. This is the command-line tool, not the desktop app. It contains the program <code>cloudripper.exe</code>, plus <code>LICENSE</code>, <code>README.md</code>, and <code>CHANGELOG.md</code>. <code>README.md</code> is documentation. Run the program from a terminal with <code>.\cloudripper.exe demo</code>.</p>
+            <div class="cmdrow"><code>Expand-Archive -Path .\cloudripper_0.3.0_windows_amd64.zip -DestinationPath .</code><button type="button" class="copy-cmd" aria-label="Copy Windows amd64 extract command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Allow the unsigned binary</h4>
+            <p>The release binaries are not code-signed. When SmartScreen appears, choose More info, then Run anyway.</p>
+          </li>
+          <li>
+            <h4>Put it on your PATH</h4>
+            <p>Move <code>cloudripper.exe</code> into a folder that is already on your PATH. Windows runs that file when you type <code>cloudripper</code>. Until then, from the folder you unpacked, use <code>.\cloudripper.exe</code>.</p>
+          </li>
+          <li>
+            <h4>Run the demo</h4>
+            <p><code>cloudripper demo</code> prints rip, cost, and optimize-style output for a fictional sample embedded in the binary. It does not read credentials and does not make network calls. If the command is not found, run it from the folder you unpacked (<code>./cloudripper demo</code> or <code>.\cloudripper.exe demo</code> on Windows), or put the program on your PATH first.</p>
+            <div class="cmdrow"><code>cloudripper demo</code><button type="button" class="copy-cmd" aria-label="Copy Windows amd64 demo command">Copy</button></div>
+          </li>
+        </ol>
+      </div>
+<div class="arch-block" data-arch="arm64">
+        <h3 class="arch-title">Windows arm64</h3>
+        <ol class="walk">
+          <li>
+            <h4>Download</h4>
+            <p><a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_windows_arm64.zip">Download cloudripper_0.3.0_windows_arm64.zip</a></p>
+            <p>In PowerShell, <code>curl.exe</code> is the curl binary:</p>
+            <div class="cmdrow"><code>curl.exe -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_windows_arm64.zip</code><button type="button" class="copy-cmd" aria-label="Copy Windows arm64 download command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Extract</h4>
+            <p>Unzip the archive in PowerShell. This is the command-line tool, not the desktop app. It contains the program <code>cloudripper.exe</code>, plus <code>LICENSE</code>, <code>README.md</code>, and <code>CHANGELOG.md</code>. <code>README.md</code> is documentation. Run the program from a terminal with <code>.\cloudripper.exe demo</code>.</p>
+            <div class="cmdrow"><code>Expand-Archive -Path .\cloudripper_0.3.0_windows_arm64.zip -DestinationPath .</code><button type="button" class="copy-cmd" aria-label="Copy Windows arm64 extract command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Allow the unsigned binary</h4>
+            <p>The release binaries are not code-signed. When SmartScreen appears, choose More info, then Run anyway.</p>
+          </li>
+          <li>
+            <h4>Put it on your PATH</h4>
+            <p>Move <code>cloudripper.exe</code> into a folder that is already on your PATH. Windows runs that file when you type <code>cloudripper</code>. Until then, from the folder you unpacked, use <code>.\cloudripper.exe</code>.</p>
+          </li>
+          <li>
+            <h4>Run the demo</h4>
+            <p><code>cloudripper demo</code> prints rip, cost, and optimize-style output for a fictional sample embedded in the binary. It does not read credentials and does not make network calls. If the command is not found, run it from the folder you unpacked (<code>./cloudripper demo</code> or <code>.\cloudripper.exe demo</code> on Windows), or put the program on your PATH first.</p>
+            <div class="cmdrow"><code>cloudripper demo</code><button type="button" class="copy-cmd" aria-label="Copy Windows arm64 demo command">Copy</button></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  <div role="tabpanel" class="os-panel" id="panel-macos" aria-labelledby="tab-macos" hidden>
+      <p class="panel-lead">macOS v0.3.0 tar.gz archives. SHA-256 checksums for the v0.3.0 CLI archives are in <a href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/checksums.txt">checksums.txt</a>.</p>
+      <div class="arch-picker" role="radiogroup" aria-label="macOS CPU">
+        <label><input type="radio" name="macos-arch" value="arm64"> Apple silicon (arm64)</label><label><input type="radio" name="macos-arch" value="amd64"> Intel (amd64)</label>
+        <p class="arch-help">Apple silicon is arm64. Intel Macs are amd64.</p>
+      </div>
+      <div class="arch-block" data-arch="arm64">
+        <h3 class="arch-title">macOS arm64</h3>
+        <ol class="walk">
+          <li>
+            <h4>Download</h4>
+            <p><a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_darwin_arm64.tar.gz">Download cloudripper_0.3.0_darwin_arm64.tar.gz</a></p>
+            <div class="cmdrow"><code>curl -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_darwin_arm64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy macOS arm64 download command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Extract</h4>
+            <p>Unpack the archive. This is the command-line tool, not the desktop app. It contains the program <code>cloudripper</code>, plus <code>LICENSE</code>, <code>README.md</code>, and <code>CHANGELOG.md</code>. <code>README.md</code> is documentation. Run the program from a terminal with <code>./cloudripper demo</code>.</p>
+            <div class="cmdrow"><code>tar xzf cloudripper_0.3.0_darwin_arm64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy macOS arm64 extract command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Allow the unsigned binary</h4>
+            <p>The release binaries are not code-signed. If Gatekeeper blocks the file, open System Settings &gt; Privacy &amp; Security &gt; Open Anyway. Or clear the quarantine flag:</p><div class="cmdrow"><code>xattr -d com.apple.quarantine ./cloudripper</code><button type="button" class="copy-cmd" aria-label="Copy macOS arm64 quarantine command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Put it on your PATH</h4>
+            <p>Move <code>cloudripper</code> into <code>/usr/local/bin</code> so you can type <code>cloudripper</code> in any terminal. Until then, from the folder you unpacked, use <code>./cloudripper</code>.</p>
+            <div class="cmdrow"><code>sudo mv cloudripper /usr/local/bin/</code><button type="button" class="copy-cmd" aria-label="Copy macOS arm64 PATH command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Run the demo</h4>
+            <p><code>cloudripper demo</code> prints rip, cost, and optimize-style output for a fictional sample embedded in the binary. It does not read credentials and does not make network calls. If the command is not found, run it from the folder you unpacked (<code>./cloudripper demo</code> or <code>.\cloudripper.exe demo</code> on Windows), or put the program on your PATH first.</p>
+            <div class="cmdrow"><code>cloudripper demo</code><button type="button" class="copy-cmd" aria-label="Copy macOS arm64 demo command">Copy</button></div>
+          </li>
+        </ol>
+      </div>
+<div class="arch-block" data-arch="amd64">
+        <h3 class="arch-title">macOS amd64</h3>
+        <ol class="walk">
+          <li>
+            <h4>Download</h4>
+            <p><a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_darwin_amd64.tar.gz">Download cloudripper_0.3.0_darwin_amd64.tar.gz</a></p>
+            <div class="cmdrow"><code>curl -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_darwin_amd64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy macOS amd64 download command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Extract</h4>
+            <p>Unpack the archive. This is the command-line tool, not the desktop app. It contains the program <code>cloudripper</code>, plus <code>LICENSE</code>, <code>README.md</code>, and <code>CHANGELOG.md</code>. <code>README.md</code> is documentation. Run the program from a terminal with <code>./cloudripper demo</code>.</p>
+            <div class="cmdrow"><code>tar xzf cloudripper_0.3.0_darwin_amd64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy macOS amd64 extract command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Allow the unsigned binary</h4>
+            <p>The release binaries are not code-signed. If Gatekeeper blocks the file, open System Settings &gt; Privacy &amp; Security &gt; Open Anyway. Or clear the quarantine flag:</p><div class="cmdrow"><code>xattr -d com.apple.quarantine ./cloudripper</code><button type="button" class="copy-cmd" aria-label="Copy macOS amd64 quarantine command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Put it on your PATH</h4>
+            <p>Move <code>cloudripper</code> into <code>/usr/local/bin</code> so you can type <code>cloudripper</code> in any terminal. Until then, from the folder you unpacked, use <code>./cloudripper</code>.</p>
+            <div class="cmdrow"><code>sudo mv cloudripper /usr/local/bin/</code><button type="button" class="copy-cmd" aria-label="Copy macOS amd64 PATH command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Run the demo</h4>
+            <p><code>cloudripper demo</code> prints rip, cost, and optimize-style output for a fictional sample embedded in the binary. It does not read credentials and does not make network calls. If the command is not found, run it from the folder you unpacked (<code>./cloudripper demo</code> or <code>.\cloudripper.exe demo</code> on Windows), or put the program on your PATH first.</p>
+            <div class="cmdrow"><code>cloudripper demo</code><button type="button" class="copy-cmd" aria-label="Copy macOS amd64 demo command">Copy</button></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  <div role="tabpanel" class="os-panel" id="panel-linux" aria-labelledby="tab-linux">
+      <p class="panel-lead">Linux v0.3.0 tar.gz archives. SHA-256 checksums for the v0.3.0 CLI archives are in <a href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/checksums.txt">checksums.txt</a>.</p>
+      <div class="arch-picker" role="radiogroup" aria-label="Linux CPU">
+        <label><input type="radio" name="linux-arch" value="amd64"> amd64</label><label><input type="radio" name="linux-arch" value="arm64"> arm64</label>
+        <p class="arch-help">amd64 is Intel or AMD. arm64 is ARM.</p>
+      </div>
+      <div class="arch-block" data-arch="amd64">
+        <h3 class="arch-title">Linux amd64</h3>
+        <ol class="walk">
+          <li>
+            <h4>Download</h4>
+            <p><a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_linux_amd64.tar.gz">Download cloudripper_0.3.0_linux_amd64.tar.gz</a></p>
+            <div class="cmdrow"><code>curl -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_linux_amd64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy Linux amd64 download command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Extract</h4>
+            <p>Unpack the archive. This is the command-line tool, not the desktop app. It contains the program <code>cloudripper</code>, plus <code>LICENSE</code>, <code>README.md</code>, and <code>CHANGELOG.md</code>. <code>README.md</code> is documentation. Run the program from a terminal with <code>./cloudripper demo</code>.</p>
+            <div class="cmdrow"><code>tar xzf cloudripper_0.3.0_linux_amd64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy Linux amd64 extract command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Allow the unsigned binary</h4>
+            <p>The release binaries are not code-signed. Mark the file executable:</p><div class="cmdrow"><code>chmod +x ./cloudripper</code><button type="button" class="copy-cmd" aria-label="Copy Linux amd64 executable command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Put it on your PATH</h4>
+            <p>Move <code>cloudripper</code> into <code>/usr/local/bin</code> so you can type <code>cloudripper</code> in any terminal. Until then, from the folder you unpacked, use <code>./cloudripper</code>.</p>
+            <div class="cmdrow"><code>sudo mv cloudripper /usr/local/bin/</code><button type="button" class="copy-cmd" aria-label="Copy Linux amd64 PATH command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Run the demo</h4>
+            <p><code>cloudripper demo</code> prints rip, cost, and optimize-style output for a fictional sample embedded in the binary. It does not read credentials and does not make network calls. If the command is not found, run it from the folder you unpacked (<code>./cloudripper demo</code> or <code>.\cloudripper.exe demo</code> on Windows), or put the program on your PATH first.</p>
+            <div class="cmdrow"><code>cloudripper demo</code><button type="button" class="copy-cmd" aria-label="Copy Linux amd64 demo command">Copy</button></div>
+          </li>
+        </ol>
+      </div>
+<div class="arch-block" data-arch="arm64">
+        <h3 class="arch-title">Linux arm64</h3>
+        <ol class="walk">
+          <li>
+            <h4>Download</h4>
+            <p><a class="btn primary" href="https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_linux_arm64.tar.gz">Download cloudripper_0.3.0_linux_arm64.tar.gz</a></p>
+            <div class="cmdrow"><code>curl -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0/cloudripper_0.3.0_linux_arm64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy Linux arm64 download command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Extract</h4>
+            <p>Unpack the archive. This is the command-line tool, not the desktop app. It contains the program <code>cloudripper</code>, plus <code>LICENSE</code>, <code>README.md</code>, and <code>CHANGELOG.md</code>. <code>README.md</code> is documentation. Run the program from a terminal with <code>./cloudripper demo</code>.</p>
+            <div class="cmdrow"><code>tar xzf cloudripper_0.3.0_linux_arm64.tar.gz</code><button type="button" class="copy-cmd" aria-label="Copy Linux arm64 extract command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Allow the unsigned binary</h4>
+            <p>The release binaries are not code-signed. Mark the file executable:</p><div class="cmdrow"><code>chmod +x ./cloudripper</code><button type="button" class="copy-cmd" aria-label="Copy Linux arm64 executable command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Put it on your PATH</h4>
+            <p>Move <code>cloudripper</code> into <code>/usr/local/bin</code> so you can type <code>cloudripper</code> in any terminal. Until then, from the folder you unpacked, use <code>./cloudripper</code>.</p>
+            <div class="cmdrow"><code>sudo mv cloudripper /usr/local/bin/</code><button type="button" class="copy-cmd" aria-label="Copy Linux arm64 PATH command">Copy</button></div>
+          </li>
+          <li>
+            <h4>Run the demo</h4>
+            <p><code>cloudripper demo</code> prints rip, cost, and optimize-style output for a fictional sample embedded in the binary. It does not read credentials and does not make network calls. If the command is not found, run it from the folder you unpacked (<code>./cloudripper demo</code> or <code>.\cloudripper.exe demo</code> on Windows), or put the program on your PATH first.</p>
+            <div class="cmdrow"><code>cloudripper demo</code><button type="button" class="copy-cmd" aria-label="Copy Linux arm64 demo command">Copy</button></div>
+          </li>
+        </ol>
+      </div>
+    </div>
   <h3 id="demo-term-title">What <code>cloudripper demo</code> prints</h3>
   <p class="sub">Fictional demo sample, captured from <code>cloudripper demo</code>. These resources, costs, and savings figures are made up. No credentials were used and no network calls were made.</p>
   <div class="term" aria-labelledby="demo-term-title">
@@ -520,7 +523,7 @@ Recommendations only. The demo does not apply changes.</span></pre>
   <h2>How it works</h2>
   <p class="sub">Three steps. Scanning only needs read-only access.</p>
   <ol class="steps">
-    <li><h3>Install</h3><p>Download a prebuilt binary for Linux, macOS, or Windows from the <a href="#download">download steps</a>, or run one <code>go install</code> command.</p></li>
+    <li><h3>Install</h3><p>Download the <a href="#desktop-app">desktop app</a> or a prebuilt <a href="#cli-tool">CLI</a> for Linux, macOS, or Windows, or run one <code>go install</code> command.</p></li>
     <li><h3>Connect read-only</h3><p>Scans need only read-only access. <code>optimize</code>, <code>schedule</code>, and <code>scale</code> change AWS, GCP, or Azure resources only when you pass <code>--apply</code>. <code>--dry-run</code> still wins if both are set. A live change asks for confirmation on a terminal, or <code>--yes</code> when stdin is not a terminal. Cloudflare mutations are refused.</p></li>
     <li><h3>Scan &amp; act</h3><p>You get inventory, spend (an actual total when a billing API responds, otherwise an estimate), and forgotten-bill matches. Chaos posts only when <code>CHAOS_ENDPOINT</code> is set. Slack or email alerts are sent only if you configure them.</p></li>
   </ol>

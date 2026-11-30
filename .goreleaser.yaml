@@ -28,6 +28,12 @@ archives:
     format_overrides:
       - goos: windows
         formats: [zip]
+    files:
+      - LICENSE
+      - README.md
+      - CHANGELOG.md
+      - src: packaging/INSTALL.txt
+        dst: INSTALL.txt
 
 checksum:
   name_template: checksums.txt

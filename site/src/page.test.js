@@ -77,7 +77,12 @@ test("download walkthrough uses the v0.3.0 release and the demo command", () => 
   assert.ok(html.includes("The installers are unsigned."));
   assert.ok(html.includes("These packages are unsigned."));
   assert.ok(html.includes('id="desktop-app"'));
-  assert.ok(html.includes("CloudRipper is a command-line tool for computers."));
+  assert.ok(html.includes('id="cli-tool"'));
+  assert.ok(html.includes("Download the desktop app"));
+  assert.ok(html.includes("These archives are the CLI, not the desktop app."));
+  assert.ok(html.includes("README.md</code> is documentation"));
+  assert.ok(html.indexOf('id="desktop-app"') < html.indexOf('id="cli-tool"'));
+  assert.ok(html.includes("CloudRipper is a desktop app and a command-line tool for computers."));
   assert.ok(html.includes('id="copy-link"'));
   assert.ok(html.includes('id="share-link"'));
   assert.ok(html.includes("prefers-reduced-motion"));
@@ -92,7 +97,7 @@ test("download walkthrough uses the v0.3.0 release and the demo command", () => 
 
   const windows = html.slice(html.indexOf('id="panel-windows"'), html.indexOf('id="panel-macos"'));
   const macos = html.slice(html.indexOf('id="panel-macos"'), html.indexOf('id="panel-linux"'));
-  const linux = html.slice(html.indexOf('id="panel-linux"'), html.indexOf('id="desktop-app"'));
+  const linux = html.slice(html.indexOf('id="panel-linux"'), html.indexOf('id="demo-term-title"'));
   assert.equal(windows.includes("sudo mv"), false);
   assert.equal(windows.includes("chmod +x"), false);
   assert.ok(windows.includes("curl.exe -LO"));
