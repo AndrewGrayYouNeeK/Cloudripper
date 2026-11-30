@@ -11,7 +11,7 @@ info:
   description: "Read-only desktop app for cloud inventory, spend, recommendations, bills, and cost alerts"
   copyright: "© 2026 YouNeeK"
   comments: "Read-only build. CloudRipper does not send cloud data to a hosted backend."
-  version: "0.3.0"
+  version: "0.3.1"
   # cfBundleIconName: "appicon" # The macOS icon name in Assets.car icon bundles (optional)
   #                               # Should match the name of your .icon file without the extension
   #                               # If not set and Assets.car exists, defaults to "appicon"

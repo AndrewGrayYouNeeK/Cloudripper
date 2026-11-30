@@ -17,7 +17,7 @@
         PackageDisplayName="CloudRipper"
         PublisherName="CN=YouNeeK"
         PublisherDisplayName="YouNeeK"
-        Version="0.3.0.0"
+        Version="0.3.1.0"
         PackageDescription="Read-only desktop app for CloudRipper">
         <Capabilities>
             <Capability Name="runFullTrust" />

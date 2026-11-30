@@ -10,11 +10,11 @@
         <key>CFBundleIdentifier</key>
             <string>dev.youneek.cloudripper</string>
         <key>CFBundleVersion</key>
-            <string>0.3.0</string>
+            <string>0.3.1</string>
         <key>CFBundleGetInfoString</key>
             <string>Unsigned read-only build. CloudRipper does not send cloud data to a hosted backend.</string>
         <key>CFBundleShortVersionString</key>
-            <string>0.3.0</string>
+            <string>0.3.1</string>
         <key>CFBundleIconFile</key>
             <string>icons</string>
         <key>CFBundleIconName</key>
