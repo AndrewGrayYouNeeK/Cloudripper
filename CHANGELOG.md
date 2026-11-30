@@ -2,12 +2,13 @@
 
 ## Unreleased
 
+## [0.3.1] - 2026-11-30
+
 - Henad (renamed from Nous; Nous Research holds the NOUS trademark), optional offline AI insights. `cloudripper henad savings`, `spikes` and `ask` explain cost spikes, suggest savings, and answer questions about the inventory using the Ollama model on this computer only (loopback addresses only, no proxies, no redirects). Nothing leaves the machine. It is off by default. Turning it on shows a warning and requires typing `I understand`: a modal with a text field in the desktop app (Confirm stays disabled until it matches), and a typed prompt in the CLI. `--i-understand` is the non-interactive form; the global `--yes` does not turn it on. `cloudripper henad disable` and the desktop switch turn it off. `cloudripper nous`, `CLOUDRIPPER_NOUS_*` and an existing `nous.json` still work. See docs/HENAD.md.
 
 - CloudRipper Pro, stage 1, lives in `pro/` as its own Cloudflare Worker (`cloudripper-pro`). It is not deployed. It has email magic-link sign-in, multiple cloud accounts per user, report upload and history with D1 and R2, API tokens, a minimal dashboard, Stripe Checkout and Customer Portal with monthly and optional annual prices, and weekly email summaries through Cloudflare Email Sending.
 - `cloudripper upload` sends a scan report to a Pro server with an API token. It scans locally, or sends a saved `--output json` report with `--file`. `--every` repeats the scan and upload on this machine. Cloud credentials stay local.
-- The marketing site download walkthrough points at the pinned v0.3.0 CLI archives and desktop packages.
-- The marketing site and README put the windowed desktop app ahead of the CLI walkthrough, and spell out that the CLI archives contain a README plus the `cloudripper` program, not the desktop app. The next CLI release will also include `INSTALL.txt`.
+- The marketing site puts the windowed desktop app ahead of the CLI walkthrough, and spells out that the CLI archives contain a README plus the `cloudripper` program, not the desktop app. CLI archives include `INSTALL.txt`.
 
 ## [0.3.0] - 2026-11-21
 

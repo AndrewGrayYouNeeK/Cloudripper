@@ -22,7 +22,7 @@ Unicode true
 ## !define INFO_PROJECTNAME    "my-project" # Default "cloudripper-desktop"
 ## !define INFO_COMPANYNAME    "My Company" # Default "YouNeeK"
 ## !define INFO_PRODUCTNAME    "My Product Name" # Default "CloudRipper"
-## !define INFO_PRODUCTVERSION "1.0.0"     # Default "0.3.0"
+## !define INFO_PRODUCTVERSION "1.0.0"     # Default "0.3.1"
 ## !define INFO_COPYRIGHT      "(c) Now, My Company" # Default "© 2026 YouNeeK"
 ###
 ## !define PRODUCT_EXECUTABLE  "Application.exe"      # Default "${INFO_PROJECTNAME}.exe"
