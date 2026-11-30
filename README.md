@@ -24,8 +24,10 @@ Find what you are paying for and not using, catch the cloud and developer subscr
 ## Quickstart
 
 ```bash
-# 1. Install: grab a prebuilt binary from the Releases page (no Go needed),
-#    or build it yourself with Go 1.26.10+:
+# 1. Install the CLI: grab a prebuilt archive from the Releases page
+#    (no Go needed), or build it yourself with Go 1.26.10+. For the
+#    windowed desktop app, use the macOS .dmg, Windows installer, or
+#    Linux package from the same release, or https://cloudripper.youneek.dev/#desktop-app
 go install github.com/AndrewGrayYouNeeK/Cloudripper/cmd/cloudripper@latest
 
 # 2. Look at fictional sample output. No credentials and no network.
@@ -463,6 +465,14 @@ Prices for the other AWS calls, and for GCP, Azure, and Cloudflare, are not stat
 
 ## Desktop app
 
+Prebuilt apps are on the [v0.3.0 release](https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/tag/v0.3.0) and at [cloudripper.youneek.dev/#desktop-app](https://cloudripper.youneek.dev/#desktop-app):
+
+- macOS: `cloudripper-desktop-macos.dmg` (signed and notarized; open the disk image and drag `cloudripper-desktop.app` to Applications) or `cloudripper-desktop-macos.zip`
+- Windows: `cloudripper-desktop-amd64-installer.exe` or `cloudripper-desktop-arm64-installer.exe` (unsigned; when SmartScreen appears, choose More info, then Run anyway)
+- Linux: AppImage, deb, and rpm (unsigned)
+
+The CLI archives (`cloudripper_0.3.0_*.tar.gz` or `.zip`) are the command-line tool, not the desktop app. After unpacking you will see `README.md`, `LICENSE`, `CHANGELOG.md`, and the `cloudripper` binary (`cloudripper.exe` on Windows). `README.md` is documentation. Run the binary from a terminal: `./cloudripper demo` (or `.\cloudripper.exe demo` on Windows).
+
 The desktop app in [`desktop/`](desktop/) is a free, read-only companion to the CLI. It is built with [Wails v3.1.0](https://wails.io/) and the system webview (WebView2, WKWebView, or WebKitGTK 6.0). It does not apply changes, scale groups, run schedules, or start chaos experiments. Those stay in the CLI for a later version.
 
 What this version does:
@@ -503,17 +513,21 @@ The binary is `desktop/bin/cloudripper-desktop`. Package an unsigned AppImage, d
 
 ## Install
 
-Prebuilt binaries: download the archive for your system from the [latest release](https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/latest) (Linux, macOS, and Windows; amd64 and arm64). Check it against `checksums.txt`, unpack it, and put `cloudripper` on your `PATH`. For example, on Linux amd64:
+For the windowed desktop app, download the macOS `.dmg`, Windows installer, or Linux package from the [v0.3.0 release](https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/tag/v0.3.0) or [the site](https://cloudripper.youneek.dev/#desktop-app).
+
+For the CLI, download the archive for your system from that same release (Linux, macOS, and Windows; amd64 and arm64). Check it against `checksums.txt`, unpack it, and put `cloudripper` on your `PATH`. The archive is not the desktop app: it contains the `cloudripper` program plus `README.md` (documentation), `LICENSE`, and `CHANGELOG.md`. Until the program is on your `PATH`, run it from the folder you unpacked (`./cloudripper demo` or `.\cloudripper.exe demo` on Windows). Some terminal apps started from the Dock do not load login-shell `PATH` settings from `~/.zprofile` unless they start a login shell (`zsh -l`). YouNeeK Death Terminal's default is `config.shell.args = {}`; set `{ "-l" }` if `cloudripper` works in Terminal.app or Windows Terminal but not there.
+
+Example, on Linux amd64:
 
 ```bash
-VERSION=0.1.0
+VERSION=0.3.0
 curl -LO https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v${VERSION}/cloudripper_${VERSION}_linux_amd64.tar.gz
 tar xzf cloudripper_${VERSION}_linux_amd64.tar.gz
 sudo mv cloudripper /usr/local/bin/
 cloudripper --help
 ```
 
-The binaries are not code-signed, so macOS may ask you to allow it in System Settings, and Windows SmartScreen may warn.
+The CLI binaries are not code-signed, so macOS may ask you to allow it in System Settings, and Windows SmartScreen may warn.
 
 Or with Go 1.26.10 or newer:
 
