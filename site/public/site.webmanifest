@@ -1,6 +1,6 @@
 {
-  "name": "YouNeeK CloudRipper",
-  "short_name": "CloudRipper",
+  "name": "YouNeeK™ CloudRipper™",
+  "short_name": "CloudRipper™",
   "description": "Free, open-source CLI for AWS, GCP, Azure, and Cloudflare. Runs on your machine.",
   "start_url": "/",
   "display": "standalone",
