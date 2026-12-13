@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"sync"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
@@ -33,7 +34,21 @@ type AWSProvider struct {
 
 // NewAWSProvider creates an AWS provider that loads the default credential chain on first use.
 func NewAWSProvider(region string) *AWSProvider {
-	return &AWSProvider{region: region, load: loadAWSClients}
+	return &AWSProvider{region: region, load: func(ctx context.Context, region string) (AWSClients, error) {
+		return loadAWSClients(ctx, region)
+	}}
+}
+
+// NewAWSProviderWithProfile is NewAWSProvider using a named shared-config
+// profile instead of AWS_PROFILE. An empty profile uses the default chain.
+func NewAWSProviderWithProfile(region, profile string) *AWSProvider {
+	p := NewAWSProvider(region)
+	if profile = strings.TrimSpace(profile); profile != "" {
+		p.load = func(ctx context.Context, region string) (AWSClients, error) {
+			return loadAWSClients(ctx, region, awsconfig.WithSharedConfigProfile(profile))
+		}
+	}
+	return p
 }
 
 // NewAWSProviderWithClients creates a provider backed by the given clients (tests).
@@ -174,8 +189,9 @@ func (a *AWSProvider) ensure(ctx context.Context) error {
 	return nil
 }
 
-func loadAWSClients(ctx context.Context, region string) (AWSClients, error) {
-	cfg, err := awsconfig.LoadDefaultConfig(ctx, awsconfig.WithRegion(region))
+func loadAWSClients(ctx context.Context, region string, extra ...func(*awsconfig.LoadOptions) error) (AWSClients, error) {
+	opts := append([]func(*awsconfig.LoadOptions) error{awsconfig.WithRegion(region)}, extra...)
+	cfg, err := awsconfig.LoadDefaultConfig(ctx, opts...)
 	if err != nil {
 		return AWSClients{}, err
 	}

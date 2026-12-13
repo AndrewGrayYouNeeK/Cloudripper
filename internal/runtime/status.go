@@ -70,7 +70,7 @@ func awsStatus(ctx context.Context, cfg config.Config) ProviderStatus {
 	if region == "" {
 		region = "us-east-1"
 	}
-	profile := strings.TrimSpace(os.Getenv("AWS_PROFILE"))
+	profile := strings.TrimSpace(cfg.AWSProfile)
 	identity := "region " + region
 	if profile != "" {
 		identity = "profile " + profile + ", " + identity
@@ -79,7 +79,11 @@ func awsStatus(ctx context.Context, cfg config.Config) ProviderStatus {
 
 	loadCtx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
-	awsCfg, err := awsconfig.LoadDefaultConfig(loadCtx, awsconfig.WithRegion(region))
+	opts := []func(*awsconfig.LoadOptions) error{awsconfig.WithRegion(region)}
+	if profile != "" {
+		opts = append(opts, awsconfig.WithSharedConfigProfile(profile))
+	}
+	awsCfg, err := awsconfig.LoadDefaultConfig(loadCtx, opts...)
 	if err != nil {
 		return finishStatus(status, err, "AWS credentials were not found in the local credential chain.")
 	}
@@ -98,7 +102,7 @@ func gcpStatus(ctx context.Context, cfg config.Config) ProviderStatus {
 	project := strings.TrimSpace(cfg.GCPProject)
 	if project == "" {
 		status.Status = StatusMissing
-		status.Detail = "GCP project is not set (set GCP_PROJECT)."
+		status.Detail = "GCP project is not set (add it on the Connect screen or set GCP_PROJECT)."
 		return status
 	}
 	status.Identity = "project " + project
@@ -120,7 +124,7 @@ func azureStatus(ctx context.Context, cfg config.Config) ProviderStatus {
 	subscription := strings.TrimSpace(cfg.AzureSubscription)
 	if subscription == "" {
 		status.Status = StatusMissing
-		status.Detail = "Azure subscription is not set (set AZURE_SUBSCRIPTION_ID)."
+		status.Detail = "Azure subscription is not set (add it on the Connect screen or set AZURE_SUBSCRIPTION_ID)."
 		return status
 	}
 	status.Identity = "subscription " + subscription
@@ -149,18 +153,18 @@ func cloudflareStatus(cfg config.Config) ProviderStatus {
 	switch {
 	case account == "" && token == "":
 		status.Status = StatusMissing
-		status.Detail = "Cloudflare is not set (set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN)."
+		status.Detail = "Cloudflare is not set (add it on the Connect screen or set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN)."
 	case account == "":
 		status.Status = StatusMissing
-		status.Detail = "Cloudflare account id is not set (set CLOUDFLARE_ACCOUNT_ID). The API token is not shown."
+		status.Detail = "Cloudflare account id is not set (add it on the Connect screen or set CLOUDFLARE_ACCOUNT_ID). The API token is not shown."
 	case token == "":
 		status.Status = StatusMissing
 		status.Identity = "account " + account
-		status.Detail = "Cloudflare API token is not set (set CLOUDFLARE_API_TOKEN)."
+		status.Detail = "Cloudflare API token is not set (add it on the Connect screen or set CLOUDFLARE_API_TOKEN)."
 	default:
 		status.Status = StatusFound
 		status.Identity = "account " + account
-		status.Detail = "Cloudflare account id and API token are set in the environment. The token is not shown."
+		status.Detail = "Cloudflare account id and API token are set. The token is not shown."
 	}
 	return status
 }
@@ -223,6 +227,9 @@ func redactSecrets(msg string) string {
 		if len(secret) < 4 {
 			continue
 		}
+		msg = strings.ReplaceAll(msg, secret, "[redacted]")
+	}
+	for _, secret := range config.KnownSecrets() {
 		msg = strings.ReplaceAll(msg, secret, "[redacted]")
 	}
 	msg = accessKeyPattern.ReplaceAllString(msg, "[redacted]")

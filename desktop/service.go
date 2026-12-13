@@ -24,6 +24,7 @@ type AppService struct {
 	app           *application.App
 	notifications *notifications.NotificationService
 	watch         *runtime.WatchController
+	pathReady     <-chan struct{}
 }
 
 // NewAppService builds the desktop API. The Wails app is attached before run.
@@ -31,6 +32,24 @@ func NewAppService(notes *notifications.NotificationService) *AppService {
 	return &AppService{
 		notifications: notes,
 		watch:         runtime.NewWatchController(),
+	}
+}
+
+// SetPathReady makes live calls wait until the login-shell PATH is merged,
+// so credential chains that run az or credential_process find them.
+//
+//wails:ignore
+func (s *AppService) SetPathReady(ready <-chan struct{}) {
+	s.pathReady = ready
+}
+
+func (s *AppService) waitPath(ctx context.Context) {
+	if s.pathReady == nil {
+		return
+	}
+	select {
+	case <-s.pathReady:
+	case <-ctx.Done():
 	}
 }
 
@@ -68,6 +87,7 @@ func (s *AppService) Demo(context.Context) (runtime.Report, error) {
 
 // Providers reports local credential status. Secret values are not returned.
 func (s *AppService) Providers(ctx context.Context) ([]runtime.ProviderStatus, error) {
+	s.waitPath(ctx)
 	return runtime.ProviderStatuses(ctx, config.Load()), nil
 }
 
@@ -79,9 +99,10 @@ func (s *AppService) Inventory(ctx context.Context, live bool, allRegions bool) 
 			return report, err
 		}
 		report.Screen = "inventory"
-		report.Title = "Fictional inventory"
+		report.Title = "Sample inventory (fictional)"
 		return report, nil
 	}
+	s.waitPath(ctx)
 	return runtime.LiveReport(ctx, "inventory", "Inventory", allRegions, false)
 }
 
@@ -93,9 +114,10 @@ func (s *AppService) Spend(ctx context.Context, live bool, allRegions bool) (run
 			return report, err
 		}
 		report.Screen = "spend"
-		report.Title = "Fictional spend"
+		report.Title = "Sample cost (fictional)"
 		return report, nil
 	}
+	s.waitPath(ctx)
 	return runtime.LiveReport(ctx, "spend", "Cost", allRegions, false)
 }
 
@@ -107,9 +129,10 @@ func (s *AppService) Recommendations(ctx context.Context, live bool, allRegions 
 			return report, err
 		}
 		report.Screen = "recommendations"
-		report.Title = "Fictional recommendations"
+		report.Title = "Sample recommendations (fictional)"
 		return report, nil
 	}
+	s.waitPath(ctx)
 	return runtime.LiveReport(ctx, "recommendations", "Recommendations", allRegions, true)
 }
 
@@ -165,6 +188,46 @@ func (s *AppService) Export(ctx context.Context, screen string, format string, l
 		return "", err
 	}
 	return path, nil
+}
+
+// ConnectState reports which clouds are connected and where each setting
+// comes from. It never returns a token or key.
+func (s *AppService) ConnectState(context.Context) (runtime.ConnectState, error) {
+	c, err := runtime.DefaultConnector()
+	if err != nil {
+		return runtime.ConnectState{}, err
+	}
+	return c.State()
+}
+
+// ConnectSave saves one provider's settings. Non-secret values go to the
+// settings file; the Cloudflare API token goes to the OS keychain.
+func (s *AppService) ConnectSave(_ context.Context, provider string, form runtime.ConnectForm) (runtime.ConnectState, error) {
+	c, err := runtime.DefaultConnector()
+	if err != nil {
+		return runtime.ConnectState{}, err
+	}
+	return c.Save(provider, form)
+}
+
+// ConnectRemove clears one provider's saved settings and keychain item.
+func (s *AppService) ConnectRemove(_ context.Context, provider string) (runtime.ConnectState, error) {
+	c, err := runtime.DefaultConnector()
+	if err != nil {
+		return runtime.ConnectState{}, err
+	}
+	return c.Remove(provider)
+}
+
+// ConnectTest runs a read-only inventory for one provider with the typed
+// values (empty fields use the saved ones). Nothing is saved or changed.
+func (s *AppService) ConnectTest(ctx context.Context, provider string, form runtime.ConnectForm) runtime.TestResult {
+	c, err := runtime.DefaultConnector()
+	if err != nil {
+		return runtime.TestResult{Provider: provider, Message: err.Error()}
+	}
+	s.waitPath(ctx)
+	return c.Test(ctx, provider, form)
 }
 
 // ComingLater lists actions this version does not perform.
@@ -396,6 +459,7 @@ func (s *AppService) HenadAsk(ctx context.Context, task string, question string,
 	}
 	var report runtime.Report
 	if live {
+		s.waitPath(ctx)
 		report, err = runtime.LiveReport(ctx, "henad", "Inventory and cost", allRegions, true)
 	} else {
 		report, err = runtime.LoadDemoReport()

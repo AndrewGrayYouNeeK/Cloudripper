@@ -2,6 +2,9 @@ import { Events } from "@wailsio/runtime";
 import { AppService } from "../bindings/github.com/AndrewGrayYouNeeK/Cloudripper/desktop";
 import type {
     BillReport,
+    ConnectForm,
+    ConnectProvider,
+    ConnectState,
     LaterItem,
     ProviderStatus,
     Report,
@@ -13,13 +16,14 @@ import type {
 } from "../bindings/github.com/AndrewGrayYouNeeK/Cloudripper/internal/henad/models";
 import { openHenadWarning } from "./henadModal";
 import henadMark from "./assets/henad-mark.jpg";
+import { chooseStart, LIVE_KEY, liveSetting } from "./startScreen";
 
-type Screen = "demo" | "providers" | "inventory" | "spend" | "recommendations" | "bills" | "watch" | "henad" | "later";
+type Screen = "connect" | "demo" | "providers" | "inventory" | "spend" | "recommendations" | "bills" | "watch" | "henad" | "later";
 
 const panel = document.querySelector("#panel") as HTMLElement;
 const statusLine = document.querySelector("#status") as HTMLElement;
 const themeButton = document.querySelector("#theme") as HTMLButtonElement;
-let screen: Screen = "demo";
+let screen: Screen = "connect";
 let busy = false;
 let live = false;
 let allRegions = false;
@@ -114,8 +118,22 @@ function stats(pairs: Array<[string, string]>): HTMLElement {
     return wrap;
 }
 
+function sampleBadge(): HTMLElement {
+    const node = el("p", "SAMPLE DATA · fictional, not your cloud accounts", "sample-badge");
+    node.setAttribute("role", "note");
+    return node;
+}
+
+function setLive(next: boolean): void {
+    live = next;
+    localStorage.setItem(LIVE_KEY, liveSetting(next));
+}
+
 function renderReport(report: Report, showRecs: boolean): void {
     clear(panel);
+    if (report.fictional) {
+        panel.append(sampleBadge());
+    }
     panel.append(el("h1", report.title, undefined));
     const note = banner(report.banner);
     if (note) {
@@ -165,6 +183,9 @@ function renderReport(report: Report, showRecs: boolean): void {
 
 function renderBills(report: BillReport): void {
     clear(panel);
+    if (report.sample || report.fictional) {
+        panel.append(sampleBadge());
+    }
     panel.append(el("h1", report.title));
     const note = banner(report.banner);
     if (note) {
@@ -408,6 +429,260 @@ async function askHenad(task: "ask" | "savings" | "spikes", question: string): P
     }
 }
 
+// ---- Connect screen ----
+
+let connectState: ConnectState | null = null;
+const forms: Record<string, ConnectForm> = {};
+const testResults: Record<string, { ok: boolean; text: string }> = {};
+
+function emptyForm(): ConnectForm {
+    return {
+        aws_profile: "",
+        aws_region: "",
+        gcp_project: "",
+        gcp_billing_table: "",
+        azure_subscription_id: "",
+        azure_resource_group: "",
+        cloudflare_account_id: "",
+        cloudflare_api_token: "",
+    };
+}
+
+function formFor(p: ConnectProvider): ConnectForm {
+    if (!forms[p.id]) {
+        forms[p.id] = { ...emptyForm(), ...p.saved, cloudflare_api_token: "" };
+    }
+    return forms[p.id];
+}
+
+type FormKey = keyof ConnectForm;
+
+function field(p: ConnectProvider, key: FormKey, label: string, opts: { placeholder?: string; secret?: boolean; list?: string; hint?: string } = {}): HTMLElement {
+    const form = formFor(p);
+    const wrap = el("div", undefined, "field");
+    const input = document.createElement("input");
+    input.id = "connect-" + p.id + "-" + key;
+    input.type = opts.secret ? "password" : "text";
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.value = form[key] ?? "";
+    if (opts.placeholder) {
+        input.placeholder = opts.placeholder;
+    }
+    if (opts.list) {
+        input.setAttribute("list", opts.list);
+    }
+    input.addEventListener("input", () => {
+        form[key] = input.value;
+    });
+    const labelEl = el("label", label);
+    labelEl.htmlFor = input.id;
+    wrap.append(labelEl, input);
+    if (opts.hint) {
+        wrap.append(el("p", opts.hint, "note"));
+    }
+    return wrap;
+}
+
+function providerHelp(p: ConnectProvider): string {
+    switch (p.id) {
+    case "aws":
+        return "Uses your AWS CLI profiles in ~/.aws (including SSO; run `aws sso login` first for SSO profiles). Leave the profile empty to use the default credential chain.";
+    case "gcp":
+        return "Uses Google Application Default Credentials. Run `gcloud auth application-default login` once in a terminal. The billing table is optional and is only needed for actual GCP spend.";
+    case "azure":
+        return "Uses Azure's default credential chain, for example `az login` in a terminal (the Azure CLI must be installed). The resource group is optional.";
+    default:
+        return "Use a read-only API token, not the Global API Key. See \"Cloudflare token scopes\" in the README. The token is saved in your system keychain and is never shown again.";
+    }
+}
+
+function providerFields(p: ConnectProvider): HTMLElement[] {
+    switch (p.id) {
+    case "aws": {
+        const profiles = connectState?.aws_profiles ?? [];
+        const listId = "aws-profile-list";
+        const datalist = document.createElement("datalist");
+        datalist.id = listId;
+        for (const prof of profiles) {
+            const opt = document.createElement("option");
+            opt.value = prof.name;
+            if (prof.region) {
+                opt.label = prof.name + " (" + prof.region + ")";
+            }
+            datalist.append(opt);
+        }
+        const found = profiles.length > 0
+            ? "Found in ~/.aws: " + profiles.map((x) => x.name).join(", ")
+            : "No profiles found in ~/.aws.";
+        const profileField = field(p, "aws_profile", "Profile", { placeholder: "default", list: listId, hint: found });
+        profileField.append(datalist);
+        return [profileField, field(p, "aws_region", "Region", { placeholder: "us-east-1" })];
+    }
+    case "gcp":
+        return [
+            field(p, "gcp_project", "Project ID", { placeholder: "my-project-id" }),
+            field(p, "gcp_billing_table", "Billing export table (optional)", { placeholder: "project.dataset.table" }),
+        ];
+    case "azure":
+        return [
+            field(p, "azure_subscription_id", "Subscription ID", { placeholder: "00000000-0000-0000-0000-000000000000" }),
+            field(p, "azure_resource_group", "Resource group (optional)"),
+        ];
+    default:
+        return [
+            field(p, "cloudflare_account_id", "Account ID"),
+            field(p, "cloudflare_api_token", "API token", {
+                secret: true,
+                placeholder: p.token_saved ? "Saved in the keychain. Leave empty to keep it." : "Paste a read-only API token",
+            }),
+        ];
+    }
+}
+
+function sourceText(p: ConnectProvider): string {
+    switch (p.source) {
+    case "saved":
+        return "saved in CloudRipper";
+    case "environment":
+        return "from environment variables";
+    case "detected":
+        return "detected from ~/.aws";
+    default:
+        return "";
+    }
+}
+
+function hasSaved(p: ConnectProvider): boolean {
+    const s = p.saved;
+    return p.token_saved || [s.aws_profile, s.aws_region, s.gcp_project, s.gcp_billing_table, s.azure_subscription_id, s.azure_resource_group, s.cloudflare_account_id]
+        .some((v) => (v ?? "").trim() !== "");
+}
+
+function renderConnect(): void {
+    clear(panel);
+    const state = connectState;
+    panel.append(el("h1", "Connect your clouds"));
+    panel.append(el("p", "CloudRipper only reads. Testing or scanning never changes anything in your accounts.", "note"));
+    if (!state) {
+        panel.append(el("p", "Connection settings could not be read."));
+        return;
+    }
+    const top = el("div", undefined, "toolbar");
+    if (state.any_connected) {
+        top.append(button("Open live inventory", () => {
+            setLive(true);
+            void showScreen("inventory");
+        }, true));
+    } else {
+        panel.append(el("p", "Nothing is connected yet. Connect at least one cloud below to see your real inventory and spend.", "banner"));
+    }
+    top.append(button("View the sample (fictional data)", () => void showScreen("demo"), !state.any_connected));
+    panel.append(top);
+
+    for (const issue of state.issues ?? []) {
+        panel.append(el("p", issue, "note"));
+    }
+
+    const cards = el("div", undefined, "connect-cards");
+    for (const p of state.providers ?? []) {
+        const card = el("article", undefined, "card connect-card");
+        card.append(el("h2", p.name));
+        const status = el("p", p.connected ? "Connected · " + sourceText(p) : "Not connected", p.connected ? "status-found" : "status-missing");
+        card.append(status);
+        if (p.summary) {
+            card.append(el("p", p.summary));
+        }
+        if ((p.env_overrides ?? []).length > 0) {
+            card.append(el("p", "Set in the environment, and used instead of saved values: " + (p.env_overrides ?? []).join(", "), "note"));
+        }
+        card.append(el("p", providerHelp(p), "note"));
+        const fields = el("div", undefined, "fields");
+        fields.append(...providerFields(p));
+        card.append(fields);
+        const actions = el("div", undefined, "toolbar");
+        actions.append(
+            button("Test connection", () => void testProvider(p.id)),
+            button("Save", () => void saveProvider(p.id), true),
+        );
+        if (hasSaved(p)) {
+            actions.append(button("Remove", () => void removeProvider(p.id)));
+        }
+        card.append(actions);
+        const result = testResults[p.id];
+        const out = el("p", result?.text ?? "", result ? (result.ok ? "status-found" : "status-error") : "note");
+        out.setAttribute("role", "status");
+        out.setAttribute("aria-live", "polite");
+        card.append(out);
+        cards.append(card);
+    }
+    panel.append(cards);
+    panel.append(el("p", "Settings are saved in " + state.settings_path + " and the Cloudflare API token in your system keychain, never in that file. The CLI reads the same settings. Environment variables, when set, take priority.", "note"));
+}
+
+async function testProvider(id: string): Promise<void> {
+    if (busy) {
+        return;
+    }
+    busy = true;
+    testResults[id] = { ok: true, text: "Testing (read-only)…" };
+    renderConnect();
+    setStatus("Testing the connection. Nothing is changed.");
+    try {
+        const res = await AppService.ConnectTest(id, forms[id] ?? emptyForm());
+        testResults[id] = { ok: res.ok, text: res.message };
+        setStatus(res.ok ? "Test passed." : "Test failed.");
+    } catch (err) {
+        testResults[id] = { ok: false, text: errorText(err) };
+        setStatus("Test failed.");
+    } finally {
+        busy = false;
+        renderConnect();
+    }
+}
+
+async function saveProvider(id: string): Promise<void> {
+    if (busy) {
+        return;
+    }
+    busy = true;
+    const wasConnected = connectState?.any_connected ?? false;
+    try {
+        connectState = await AppService.ConnectSave(id, forms[id] ?? emptyForm());
+        delete forms[id];
+        testResults[id] = { ok: true, text: "Saved." };
+        if (!wasConnected && connectState.any_connected) {
+            setLive(true);
+        }
+        setStatus("Saved.");
+    } catch (err) {
+        testResults[id] = { ok: false, text: errorText(err) };
+        setStatus("Not saved.");
+    } finally {
+        busy = false;
+        renderConnect();
+    }
+}
+
+async function removeProvider(id: string): Promise<void> {
+    if (busy) {
+        return;
+    }
+    busy = true;
+    try {
+        connectState = await AppService.ConnectRemove(id);
+        delete forms[id];
+        testResults[id] = { ok: true, text: "Removed saved settings." };
+        setStatus("Removed.");
+    } catch (err) {
+        testResults[id] = { ok: false, text: errorText(err) };
+        setStatus("Not removed.");
+    } finally {
+        busy = false;
+        renderConnect();
+    }
+}
+
 function toolbar(exportScreen: string, includeLive: boolean, includeExport = true): HTMLElement {
     const bar = el("div", undefined, "toolbar");
     if (includeLive) {
@@ -416,7 +691,7 @@ function toolbar(exportScreen: string, includeLive: boolean, includeExport = tru
         liveBox.checked = live;
         liveBox.id = "live-toggle";
         liveBox.addEventListener("change", () => {
-            live = liveBox.checked;
+            setLive(liveBox.checked);
             void showScreen(screen);
         });
         const liveLabel = el("label", "Use my cloud accounts");
@@ -458,6 +733,12 @@ async function showScreen(next: Screen): Promise<void> {
     setStatus("Loading…");
     busy = true;
     try {
+        if (next === "connect") {
+            connectState = await AppService.ConnectState();
+            renderConnect();
+            setStatus(connectState.any_connected ? "Connected clouds are read-only. Nothing is changed." : "Connect a cloud account, or view the fictional sample.");
+            return;
+        }
         if (next === "demo") {
             const report = await AppService.Demo();
             renderReport(report, true);
@@ -507,6 +788,17 @@ async function showScreen(next: Screen): Promise<void> {
     } catch (err) {
         clear(panel);
         panel.append(el("h1", "Something went wrong"), el("p", errorText(err)));
+        if (live && next !== "connect") {
+            const bar = el("div", undefined, "toolbar");
+            bar.append(
+                button("Check my connections", () => void showScreen("connect"), true),
+                button("Show the fictional sample instead", () => {
+                    setLive(false);
+                    void showScreen(next);
+                }),
+            );
+            panel.append(bar);
+        }
         setStatus("The last action failed.");
     } finally {
         busy = false;
@@ -534,7 +826,7 @@ async function chooseCSV(): Promise<void> {
             return;
         }
         csvPath = path;
-        live = true;
+        setLive(true);
         await showScreen("bills");
     } catch (err) {
         setStatus(errorText(err));
@@ -591,7 +883,7 @@ themeButton.addEventListener("click", () => {
     applyTheme(next);
 });
 
-const screenOrder: Screen[] = ["demo", "providers", "inventory", "spend", "recommendations", "bills", "watch", "henad", "later"];
+const screenOrder: Screen[] = ["connect", "inventory", "spend", "recommendations", "bills", "watch", "henad", "providers", "demo", "later"];
 
 for (const node of document.querySelectorAll<HTMLButtonElement>("[data-screen]")) {
     node.addEventListener("click", () => {
@@ -607,7 +899,7 @@ document.addEventListener("keydown", (event) => {
     if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
         return;
     }
-    const index = Number(event.key) - 1;
+    const index = event.key === "0" ? 9 : Number(event.key) - 1;
     if (index >= 0 && index < screenOrder.length) {
         event.preventDefault();
         void showScreen(screenOrder[index]);
@@ -622,5 +914,17 @@ Events.On("watch:update", (event) => {
     renderWatch(data);
 });
 
+async function boot(): Promise<void> {
+    try {
+        connectState = await AppService.ConnectState();
+    } catch (err) {
+        connectState = null;
+        setStatus(errorText(err));
+    }
+    const start = chooseStart(connectState?.any_connected ?? false, localStorage.getItem(LIVE_KEY));
+    live = start.live;
+    await showScreen(start.screen);
+}
+
 applyTheme(localStorage.getItem("cloudripper-theme") ?? "system");
-void showScreen("demo");
+void boot();

@@ -3,9 +3,11 @@
 package main
 
 import (
+	"context"
 	"embed"
 	"log"
 
+	"github.com/AndrewGrayYouNeeK/Cloudripper/internal/loginpath"
 	"github.com/wailsapp/wails/v3/pkg/application"
 	"github.com/wailsapp/wails/v3/pkg/services/notifications"
 )
@@ -14,8 +16,17 @@ import (
 var assets embed.FS
 
 func main() {
+	// Finder and Dock launches on macOS get a minimal PATH. Merge the login
+	// shell PATH in the background; live calls wait for it.
+	pathReady := make(chan struct{})
+	go func() {
+		defer close(pathReady)
+		loginpath.Fix(context.Background())
+	}()
+
 	notes := notifications.New()
 	service := NewAppService(notes)
+	service.SetPathReady(pathReady)
 	app := application.New(application.Options{
 		Name:        "CloudRipper",
 		Description: "Read-only desktop app for cloud inventory, spend, recommendations, bills, and cost alerts",

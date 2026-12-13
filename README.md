@@ -235,6 +235,8 @@ The `infrastructure/` Terraform stack and `pulumi/` program in this repo are sam
 
 ## Configuration
 
+Environment variables come first. When one is unset, CLI and desktop app use the value saved on the desktop Connect screen, if any (see [Saved settings](#saved-settings)), and then the default.
+
 | Variable | Description | Default |
 | --- | --- | --- |
 | `AWS_REGION` | AWS region to scan | `us-east-1` |
@@ -246,6 +248,8 @@ The `infrastructure/` Terraform stack and `pulumi/` program in this repo are sam
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID | — |
 | `CLOUDFLARE_API_TOKEN` | Cloudflare API token (not Global API Key). Keep out of logs and commits. | — |
 | `CLOUDRIPPER_AUDIT_LOG` | JSONL audit log | `cloudripper-audit.log` |
+| `CLOUDRIPPER_CONFIG` | Saved settings file written by the desktop Connect screen (see [Saved settings](#saved-settings)) | user config dir `cloudripper/config.json` |
+| `CLOUDRIPPER_NO_KEYRING` | `1` turns off keychain reads and writes for the Cloudflare API token | — |
 | `CLOUDRIPPER_OUTPUT` | `table`, `json`, `csv`, or `html` | `table` |
 | `SLACK_WEBHOOK_URL` | Slack incoming webhook | — |
 | `SMTP_HOST` / `SMTP_PORT` | Alert email server | port `587` |
@@ -477,12 +481,30 @@ The desktop app in [`desktop/`](desktop/) is a free, read-only companion to the 
 
 What this version does:
 
-- Opens on the same embedded fictional sample as `cloudripper demo`. The figures are made up. The sample screen does not read credentials and does not use the network.
-- Shows whether AWS, GCP, Azure, and Cloudflare credentials were found, are missing, or failed a local check. It uses the same credential chains and environment variables as the CLI. It does not display or store secret values.
+- Has a **Connect** screen for AWS, Google Cloud, Azure, and Cloudflare. Enter a Cloudflare account ID and API token, a GCP project (and optional billing export table), an Azure subscription (and optional resource group), or pick an AWS profile found in `~/.aws/config` and `~/.aws/credentials` (with an optional region). Each cloud has a **Test connection** button that runs a read-only inventory for that cloud only and shows the resource count or the real error, plus **Save** and **Remove**. See [Saved settings](#saved-settings).
+- Opens on live **Inventory** when any cloud is connected (saved, set in the environment, or AWS profiles found in `~/.aws`), with live mode on. Turning "Use my cloud accounts" off is remembered for every screen. When nothing is connected, it opens on Connect, with a button to view the sample.
+- Shows the embedded fictional sample from `cloudripper demo` on the **Sample** screen, or on any screen with live mode off. Sample screens are labeled `SAMPLE DATA`. The figures are made up. The sample does not read credentials and does not use the network.
+- Shows whether AWS, GCP, Azure, and Cloudflare credentials were found, are missing, or failed a local check (**Providers**). It uses the same settings, credential chains, and environment variables as the CLI. It does not display secret values.
 - Shows read-only inventory (`rip`), cost, optimizer recommendations, and find-bills, including the embedded card sample.
 - Exports HTML, CSV, and JSON through the same `internal/output` writers as the CLI.
 - Runs `watch` alerts through the existing Slack and email notifiers, and also posts an operating-system notification. Watch does not enforce schedules.
 - Has an optional **Henad** screen for offline AI insights on the local Ollama model. It is off until you flip its switch, read the warning window, and type `I understand`. Nothing is sent off the machine. See [docs/HENAD.md](docs/HENAD.md).
+
+### Saved settings
+
+The Connect screen saves non-secret values (account and project IDs, subscription, resource group, AWS profile and region) to `config.json` in a `cloudripper` folder under the user config directory: `~/Library/Application Support/cloudripper/config.json` on macOS, `%AppData%\cloudripper\config.json` on Windows, and `$XDG_CONFIG_HOME/cloudripper/config.json` (usually `~/.config`) on Linux. Set `CLOUDRIPPER_CONFIG` to use another path. The file is written owner-only (`0600`).
+
+The Cloudflare API token is stored in the operating system keychain (macOS Keychain, Windows Credential Manager, or the Secret Service on Linux, such as GNOME Keyring) under the service name `cloudripper`. It is never written to `config.json` and is never shown again after you save it. Set `CLOUDRIPPER_NO_KEYRING=1` to turn keychain access off; then use `CLOUDFLARE_API_TOKEN`.
+
+The CLI reads the same file and keychain item, so a cloud connected in the app also works for `cloudripper rip` and `cloudripper cost`. Environment variables and CLI flags still take priority over saved values. A saved AWS profile is passed to the AWS SDK as `AWS_PROFILE` only when `AWS_PROFILE` is not already set.
+
+The app does not store cloud passwords or keys for AWS, Google Cloud, or Azure. Those clouds still use their own local sign-in:
+
+- AWS: profiles in `~/.aws` (run `aws configure`, or `aws sso login` for SSO profiles).
+- Google Cloud: Application Default Credentials (run `gcloud auth application-default login` once).
+- Azure: the default Azure credential chain, for example `az login` with the Azure CLI installed.
+
+A macOS app opened from Finder or the Dock does not get the `PATH` from `~/.zprofile` or `~/.zshrc`. Azure's credential chain runs the `az` command, and an AWS profile can use `credential_process`. On macOS the app reads `PATH` from your login shell at startup (`$SHELL -i -l`, five-second limit) and adds `/opt/homebrew/bin`, `/opt/homebrew/sbin`, and `/usr/local/bin`, so tools installed with Homebrew are found. Google Cloud and AWS shared-file credentials are read by the SDKs directly and do not need `gcloud` or `aws` on `PATH` at scan time.
 
 Cloud inventory and spend stay on this machine. The app calls the cloud providers' own APIs when you run a live scan or watch sample. It calls Slack or SMTP only if you start watch and those variables are set. There is no hosted CloudRipper backend.
 
