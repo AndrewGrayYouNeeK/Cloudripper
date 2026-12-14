@@ -34,15 +34,15 @@ test("landing copy matches the CLI", () => {
   }
 });
 
-test("download walkthrough uses the v0.3.0 release and the demo command", () => {
-  const base = "https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.0";
+test("download walkthrough uses the v0.3.2 release and the demo command", () => {
+  const base = "https://github.com/AndrewGrayYouNeeK/Cloudripper/releases/download/v0.3.2";
   const files = [
-    "cloudripper_0.3.0_darwin_amd64.tar.gz",
-    "cloudripper_0.3.0_darwin_arm64.tar.gz",
-    "cloudripper_0.3.0_linux_amd64.tar.gz",
-    "cloudripper_0.3.0_linux_arm64.tar.gz",
-    "cloudripper_0.3.0_windows_amd64.zip",
-    "cloudripper_0.3.0_windows_arm64.zip",
+    "cloudripper_0.3.2_darwin_amd64.tar.gz",
+    "cloudripper_0.3.2_darwin_arm64.tar.gz",
+    "cloudripper_0.3.2_linux_amd64.tar.gz",
+    "cloudripper_0.3.2_linux_arm64.tar.gz",
+    "cloudripper_0.3.2_windows_amd64.zip",
+    "cloudripper_0.3.2_windows_arm64.zip",
     "checksums.txt",
     "cloudripper-desktop-macos.dmg",
     "cloudripper-desktop-macos.zip",
@@ -50,10 +50,10 @@ test("download walkthrough uses the v0.3.0 release and the demo command", () => 
     "cloudripper-desktop-arm64-installer.exe",
     "cloudripper-desktop-x86_64.AppImage",
     "cloudripper-desktop-aarch64.AppImage",
-    "cloudripper-desktop_0.3.0_amd64.deb",
-    "cloudripper-desktop_0.3.0_arm64.deb",
-    "cloudripper-desktop-0.3.0-1.x86_64.rpm",
-    "cloudripper-desktop-0.3.0-1.aarch64.rpm",
+    "cloudripper-desktop_0.3.2_amd64.deb",
+    "cloudripper-desktop_0.3.2_arm64.deb",
+    "cloudripper-desktop-0.3.2-1.x86_64.rpm",
+    "cloudripper-desktop-0.3.2-1.aarch64.rpm",
     "desktop-checksums.txt",
   ];
   for (const file of files) {
@@ -71,7 +71,7 @@ test("download walkthrough uses the v0.3.0 release and the demo command", () => 
   assert.ok(html.includes("More info, then Run anyway"));
   assert.ok(html.includes("System Settings &gt; Privacy &amp; Security &gt; Open Anyway"));
   assert.ok(html.includes("sudo mv cloudripper /usr/local/bin/"));
-  assert.ok(html.includes("Expand-Archive -Path .\\cloudripper_0.3.0_windows_amd64.zip -DestinationPath ."));
+  assert.ok(html.includes("Expand-Archive -Path .\\cloudripper_0.3.2_windows_amd64.zip -DestinationPath ."));
   assert.ok(html.includes("cloudripper demo"));
   assert.ok(html.includes("signed with a Developer ID Application certificate and notarized"));
   assert.ok(html.includes("The installers are unsigned."));
