@@ -2,11 +2,13 @@
 
 ## Unreleased
 
+## [0.3.2] - 2026-12-14
+
+Version 0.3.1 was tagged but never published as a release. Its notes are included here.
+
 - The desktop app has a Connect screen for AWS, Google Cloud, Azure, and Cloudflare, with a read-only Test connection button per cloud, plus Save and Remove. Non-secret settings are saved to `cloudripper/config.json` in the user config directory (`CLOUDRIPPER_CONFIG` overrides the path). The Cloudflare API token goes to the OS keychain, never that file. The CLI reads the same settings; environment variables and flags still win.
 - The desktop app opens on live Inventory when a cloud is connected, and on Connect when none is. Live mode is one setting for all screens and is remembered. Sample screens are labeled `SAMPLE DATA`, and the Demo tab is now Sample.
 - On macOS the desktop app merges the login shell `PATH` at startup, so the Azure CLI and AWS `credential_process` helpers are found when the app is opened from Finder or the Dock.
-
-## [0.3.1] - 2026-11-30
 
 - Henad (renamed from Nous; Nous Research holds the NOUS trademark), optional offline AI insights. `cloudripper henad savings`, `spikes` and `ask` explain cost spikes, suggest savings, and answer questions about the inventory using the Ollama model on this computer only (loopback addresses only, no proxies, no redirects). Nothing leaves the machine. It is off by default. Turning it on shows a warning and requires typing `I understand`: a modal with a text field in the desktop app (Confirm stays disabled until it matches), and a typed prompt in the CLI. `--i-understand` is the non-interactive form; the global `--yes` does not turn it on. `cloudripper henad disable` and the desktop switch turn it off. `cloudripper nous`, `CLOUDRIPPER_NOUS_*` and an existing `nous.json` still work. See docs/HENAD.md.
 
